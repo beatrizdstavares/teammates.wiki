@@ -223,6 +223,6 @@ Finally, the change made that fixed the bug was done on the source code, assigni
 This process fixed all the editable containers with the same issues and now it is possible to click anywhere in the container and write inside it.
 
 
-**Submit the fix**
+##### **Submit the fix**
 Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/teammates/pull/10032).
 
