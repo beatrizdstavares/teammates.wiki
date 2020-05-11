@@ -6,6 +6,7 @@ TEAMMATES is a free online tool for managing peer evaluations and other feedback
 TEAMMATES was designed by a team of teachers and students, for teachers and students. It aims to provide a powerful peer feedback and peer evaluations mechanism with a very high degree of flexibility.
 
 
+![Teammates](teammates.png)
 
 
 ##### **How important it is?**
@@ -21,6 +22,8 @@ TEAMMATES community is growing fast, spanning over 200,000 users from over 1,600
 - It currently boasts over 1k stars on GitHub and has an active community of 426 contributors.
 
 
+![contributions](alive.png)
+
 - To date, it has over 4013 closed pull requests, 2,1k forks, and over 5752 closed issues.
 Since we started working on Teammates, the GitHub project has been updated almost every day, what make us think that it is still very active.
 
@@ -34,6 +37,8 @@ TEAMMATES is on a maintenance/evolution phase, there were already 182 releases.
 TEAMMATES runs on the Google App Engine, using cutting edge cloud technologies and benefiting from the same systems and infrastructure that power Google's applications.
 
 Languages:
+
+![languages](languages.png)
 
 Frameworks:
 - Angular
@@ -64,20 +69,27 @@ Frameworks:
 
 The image below represents the development workflow that should be follow on this project.
 
+![workflow](workflow.png)
+
 This workflow was followed rigorously beginning with the fork and ending with the pull request.
 
 The lifecycle of the issues and correspondent roles is also represented below.
 
 
-
+![lifecycle](lifecycle.png)
 
 
 ###  **High Level Architecture**
 The issues chosen to develop were both on the UI (browser). Angular (Typescript) was the main framework that was used to fix both issues.
 
+![architecture](architecture.png)
+
+
 The next images show how the user interface is connected and divided and how the browser interacts.
 
+![ui](ui.png)
 
+![ssd](uissd.png)
 
 
 ###  **Chosen issues**
@@ -89,9 +101,13 @@ The next images show how the user interface is connected and divided and how the
 
 This issue is labeled as a bug, it consists on a problem of the student user interface at submit feedback view. The edit text box does not allow the student to type any comments if he tries to click on the bottom of the container.  The rich text editor only appears when the student clicks on the first row of the edit text container.
 
+![issue](issueclick.png)
+
+![richtextissue](issuerichtext.jpg)
+
 
 **Steps to reproduce**
-1.	Run the application  
+1.	[Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application  
 2.	Sign in as an administrator
 3.	Create an instructor
 4.	Log in as an instructor
@@ -108,15 +124,17 @@ In case of doubt watch this [video](https://www.youtube.com/embed/mDtfmNmRwBM?au
 
 | Expected behavior        |    Actual behavior         
 | :-------------: |:-------------:|
-| The text box is in focus and user can input text. User should be able to click anywhere within the box.    | Text box is not in focus. To put the text box in focus, the user must click the top-most line of the box.| 
+| The text box is in focus and user can input text. User should be able to click anywhere within the box.    | Text box is not in focus. To put the text box in focus, the user must click the top-most line of the box.|
 
-	
+
 
 
 
 Simulating this issue is not straightforward. For that reason and because of the flow of actions necessary before getting to the main issue there was a need to understand the workflow of the user interface features.
 
 The follow model represents the relationship between the main classes that have an impact simulating this issue.
+
+![model](model.png)
 
 As it was mentioned before, the issue appears when the student tries to give an answer to the questions that were made by the instructor in one feedback session. So, to simulate this issue, two different roles (student and instructor) and one course with at least one feedback session are needed.
 
@@ -163,37 +181,40 @@ After a lot of research on the project files, an inspection of the html website 
 
 The first step token to facilitate the search of the origin of the issue in the source files was inspecting the html edit container of the website like this:
 
+![html](html.jpg)
 
 After this step we could find the files and code fragments **indirectly** involved with the issue:
 
 **Path**: teammates /src/web/app/pages-session/session-submission-page
  - question-submission-form.component.html
 
+ ![tm-text-question](tm-text-question.jpg)
 
 - question-submission-form.module.ts
 
-
+ ![question-submission-module](question-submission-module.jpg)
 
 Once found the RichTextEditorModule we could find the component and which plugin was being used to edit the container **(tinyMCE)**.
 
 **Path**: teammates\src\web\app\components\rich-text-editor\
  - rich-text-editor.module.ts
 
+ ![rich-module](rich-module.png)
 
 
 
 -	rich-text-editor.component.html
 
-
+ ![rich-component-html](rich-component-html.png)
 
 Files and code fragments **directly** involved with the issue:
 
 The final step to find the issue was learn about the tinyMCE plugin and how to [set it up](https://www.tiny.cloud/docs/general-configuration-guide/basic-setup/). The tinymce.init was found on the:
 
 **Path**: teammates\src\web\app\components\rich-text-editor\rich-text-editor.component.ts
-- rich-text-editor.component.ts 
+- rich-text-editor.component.ts
 
-
+ ![rich text component](component.png)
 
 
 After this specific research we found out that this problem was common not only on the submit feedback view but also in all views that used this component (rich text).
@@ -207,22 +228,35 @@ TinyMCE visually replaces the selected element with an iframe (the editable cont
 
 The following example replaces all ‘textarea’ elements on the page with TinyMCE instances:
 
+![tiny init](selector_init.png)
+
+
 The lack of a **selector** in the init method of the rich-text-editor.component.ts was the reason why the issue existed.
 
 Therefore, we research and tested what was the right element to assign to the selector and we found out that was the ‘editor’ container as shown below.
 
+![edit field html](selector_edit.jpg)
+
+
 The image below is a state machine diagram to help on illustrating the plan to fix the issue.
+
+![state machine diagram](stateMachine.jpg)
 
 
 ##### **Fix source code**
 Finally, the change made that fixed the bug was done on the source code, assigning the selector to the right element.
 
+![Source code](sourceCode.jpg)
 
 
 ##### **Results**
 This process fixed all the editable containers with the same issues and now it is possible to click anywhere in the container and write inside it.
 
+![Results](result.jpg)
 
 ##### **Submit the fix**
 Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/teammates/pull/10032).
 
+![Pull request](pullRequest.png)
+
+![check](check.png)
