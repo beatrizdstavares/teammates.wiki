@@ -271,17 +271,16 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 
 ![check](check.png)
 
-##  **Chosen issues** <a name="chosenIssues"></a>
+##  <a name="chosenIssues"></a>
 
-### ([#9705](https://github.com/TEAMMATES/teammates/issues/9705))- Rich text box: Unable to put text box in focus when clicked anywhere but the top-most line of the box <a name="issue1"></a>
-
+### ([#9836](https://github.com/TEAMMATES/teammates/issues/9836))- Modal: Clicking a link in the navbar while a modal is open does not close the modal <a name="issue2"></a>
 
 #### **Issue description & Requirements**
 
 This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience. We are facing a consistent problem every time the user enters a page and, when clicks somewhere that triggers a modal window to appear, that window will persist if the user change from the current page to another, clicking on any link from the navigation bar. If the user clicks outside the element of the modal on the page, it dismisses the window; however, any click on the navigation bar will not trigger the same behavior.  
 
 **Steps to reproduce**
-1.	[Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application;
+1. [Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application;
 
 2. Sign in as an administrator; 
 
@@ -303,40 +302,39 @@ This issue is labeled with the following tags: a-UIX and c-Bug, where it implies
 | :-------------: |:-------------:|
 | The modal is dismissed.     | The modal is not dismissed. |
 
-
 #### **Main features underlying the issue**
 
 The pages that allow modals windows to appear are: 
 
 * Student list page; 
 
-* * When removing a student from a course. 
+ * When removing a student from a course. 
 
 * Course page: 
 
-* * When deleting a course. 
+ * When deleting a course. 
 
 * Instructor home page: 
 
-* * When deleting a course, 
+ * When deleting a course, 
 
-* * When saving a course. 
+ * When saving a course. 
 
 * Session page: 
 
-* * When deleting a session; 
+ * When deleting a session; 
 
-* * When publishing the responses of a session; 
+ * When publishing the responses of a session; 
 
-* * When removing the responses of a session. 
+ * When removing the responses of a session. 
 
 * Home page: 
 
-* * When deleting a session; 
+ * When deleting a session; 
 
-* * When publishing the responses of a session; 
+ * When publishing the responses of a session; 
 
-* * When removing the responses of a session. 
+ * When removing the responses of a session. 
 
 * Switching from instructor view to student view and so on. 
 
