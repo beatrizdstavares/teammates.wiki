@@ -270,3 +270,150 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 ![Pull request](pullRequest.png)
 
 ![check](check.png)
+
+##  **Chosen issues** <a name="chosenIssues"></a>
+
+### ([#9705](https://github.com/TEAMMATES/teammates/issues/9705))- Rich text box: Unable to put text box in focus when clicked anywhere but the top-most line of the box <a name="issue1"></a>
+
+
+#### **Issue description & Requirements**
+
+This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience. We are facing a consistent problem every time the user enters a page and, when clicks somewhere that triggers a modal window to appear, that window will persist if the user change from the current page to another, clicking on any link from the navigation bar. If the user clicks outside the element of the modal on the page, it dismisses the window; however, any click on the navigation bar will not trigger the same behavior.  
+
+**Steps to reproduce**
+1.	[Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application;
+
+2. Sign in as an administrator; 
+
+3. Create an instructor (registering and approving); 
+
+4. Log in as an instructor; 
+
+5. Go to the ‘”course” page (could be any other page that triggers modals); 
+
+6. Click on the “delete” button on any student of the table (could be any other button that triggers a modal to appear); 
+
+6.a. Open the confirmation modal. 
+
+7. Go to any other page (by clicking on any other link from the navigation drawer, including switching from the instructor pages to student pages); 
+
+7.a. Confirmation modal does not disappear. 
+
+| Expected behavior        |    Actual behavior         
+| :-------------: |:-------------:|
+| The modal is dismissed.     | The modal is not dismissed. |
+
+
+#### **Main features underlying the issue**
+
+The pages that allow modals windows to appear are: 
+
+* Student list page; 
+
+* * When removing a student from a course. 
+
+* Course page: 
+
+* * When deleting a course. 
+
+* Instructor home page: 
+
+* * When deleting a course, 
+
+* * When saving a course. 
+
+* Session page: 
+
+* * When deleting a session; 
+
+* * When publishing the responses of a session; 
+
+* * When removing the responses of a session. 
+
+* Home page: 
+
+* * When deleting a session; 
+
+* * When publishing the responses of a session; 
+
+* * When removing the responses of a session. 
+
+* Switching from instructor view to student view and so on. 
+
+#### **Source code files and how to find them**
+
+The source code files required for this issue are: 
+
+1. The page component that serves as a baseline for all pages of the application and where the closing modals method (explained in the next section) is going to be implemented. 
+
+**Path:** Teammates/src/web/app/page.component.ts 
+
+2. The page html that provides the basic layout for all pages and where it will be placed the closing modals method (explained in the next section) for click event triggering. 
+
+Usages of the “routerLink” directive lines are crucial for the fix of this bug: 
+
+<imagem>
+
+**Path:** Teammates/src/web/app/page.component.html 
+
+#### **Design of the fix**
+
+This issue has two underlying scenarios that need to be considered.  
+
+On a web platform, the navigation drawer is composed by a set of links horizontally displayed and, on the right upper corner, there is a drop-down menu that will display a set of links (for instance, logout). If the user is logged in as an instructor, he can switch his/her view by accessing the drop-down menu and clicking the page he wants to access, in this case the student page. One important feature is that triggering the drop-down menu to appear should not dismiss the modal, because the user may not want to actually access anything through it and return to what he/she was doing instead. Only clicking on the links should dismiss any modals active. 
+
+<imagem><imagem>
+
+For mobile platforms, these links are displayed only via a drop-down menu, accessed through the commonly called “sandwich” icon, which is also the case if the screen is reduced enough on web platforms. 
+
+<imagem><imagem>
+
+The links of the navigation bar are split into two sections: the ones displayed horizontally that are directly accessible and the ones gathered in the drop-down menu. 
+
+To fix the issue it is required to understand how and where the modal is being called on the source code, for instance, how is made the linkage between its items and the modals. The following excerpt code is an example of a display of items on a drop-down menu.  
+
+<imagem>
+
+The “routerLink” directive is used to bind the item with its own url, which will allow internal application routing. As it is implemented, once the link is clicked it will happen two things: 1) the current page will be redirected to the url provided by the “childItem.url” attribute and 2) the method “toggleCollapse”, which is a straightforward method to toggle the “isCollapsed” property, will be executed. 
+
+Therefore, it is needed a way of closing the modal when a click on one of the items occurs. A simple implementation involves attaching one more method to the click event that will execute together with the “toggleCollapse” method already defined. This method will close all active modals and allowing the user to have a clean swipe to another page.
+
+Nevertheless, there is a concern to be taken into account. This new method will need to be strategically executed. It is important to filter only the router bindings and not all click events or else one click to appear the drop-drown menu and the user will have the current page modal swiped out. 
+
+The following activity diagram represents the flow of a sucessful scenario for this bug fix. 
+
+<imagem>
+
+#### **Fix source code**
+To fix the bug the following code was added: 
+
+1. Implementation of the close modal method (in page.component.ts) that will check if there are any active modals on the current page and dismiss them:
+
+2. Method added (in page.component.html) on the click event of each router link directive usages: 
+
+* Drop-down menu for mobile platform and smaller sized screens; 
+
+<imagem>
+
+* Horizontal navigation bar items; 
+
+<imagem>
+
+* Drop-down menu for web platform; 
+
+<imagem>
+
+#### **Results**
+This process fixed all the editable containers with the same issues and now it is possible to click anywhere in the container and write inside it.
+
+<imagem>
+<imagem>
+
+#### **Submit the fix**
+Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/teammates/pull/10035).
+
+<imagem>
+
+Although the pull request successfully passed on all checks for static analysis, it needs to still be reviewed by the reviewers of this project, that will then approve or not accordingly with the quality standards and measurements. 
+
+<imagem>
