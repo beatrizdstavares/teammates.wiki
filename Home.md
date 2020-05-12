@@ -1,6 +1,13 @@
 ##  [TEAMMATES](https://github.com/beatrizdstavares/teammates)
 
-##### **What is [TEAMMATES](http://teammatesv4.appspot.com/)?**
+
+# Table of contents
+1. [Introduction](#introduction)
+2. [Candidate issues](#issues)
+3. [Another paragraph](#paragraph2)
+  1. [Sub paragraph](#subparagraph1)
+
+##### **What is [TEAMMATES](http://teammatesv4.appspot.com/)?** <a name="introduction"></a>
 TEAMMATES is a free online tool for managing peer evaluations and other feedback paths of your students. It is provided as a cloud-based service for educators/students and is currently used by hundreds of universities across the world.
 
 TEAMMATES was designed by a team of teachers and students, for teachers and students. It aims to provide a powerful peer feedback and peer evaluations mechanism with a very high degree of flexibility.
@@ -46,7 +53,7 @@ Frameworks:
 - Package managers (npm)
 
 
-###  **Candidate issues**
+###  **Candidate issues** <a name="issues"></a>
 -	Rich text box: Unable to put text box in focus when clicked anywhere but the top-most line of the box ([#9705](https://github.com/TEAMMATES/teammates/issues/9705))    
 -	Student Enroll Page: Refresh the existing student panel after enrollment. ([#9663](https://github.com/TEAMMATES/teammates/issues/9663))    
 -	Modal: Clicking a link in the navbar while a modal is open does not close the modal ([#9836](https://github.com/TEAMMATES/teammates/issues/9836))    
