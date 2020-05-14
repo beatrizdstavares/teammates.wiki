@@ -415,3 +415,5 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 Although the pull request successfully passed on all checks for static analysis, it needs to still be reviewed by the reviewers of this project, that will then approve or not accordingly with the quality standards and measurements. 
 
 <imagem>
+
+The pull request was reviewed by two core developers of TEAMMATES and successfully merged into the master branch.
