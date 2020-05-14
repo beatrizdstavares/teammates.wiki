@@ -379,7 +379,7 @@ Therefore, it is needed a way of closing the modal when a click on one of the it
 Nevertheless, there is a concern to be taken into account. This new method will need to be strategically executed. It is important to filter only the router bindings and not all click events or else one click to appear the drop-drown menu and the user will have the current page modal swiped out. 
 
 The following activity diagram represents the flow of a sucessful scenario for this bug fix: 
-
+ 
 ![Design](activity_diagram.PNG)
 
 #### **Fix source code**
