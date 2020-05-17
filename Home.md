@@ -277,7 +277,9 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 
 #### **Issue description & Requirements**
 
-This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience. We are facing a consistent problem every time the user enters a page and, when clicks somewhere that triggers a modal window to appear, that window will persist if the user change from the current page to another, clicking on any link from the navigation bar. If the user clicks outside the element of the modal on the page, it dismisses the window; however, any click on the navigation bar will not trigger the same behavior.  
+This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience. 
+
+We are facing a consistent problem every time the user enters a page and, when clicks somewhere that triggers a modal window to appear, that window will persist if the user change from the current page to another, clicking on any link from the navigation bar. If the user clicks outside the element of the modal on the page, it dismisses the window; however, any click on the navigation bar will not trigger the same behavior.  
 
 **Steps to reproduce**
 1. [Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application;
@@ -393,18 +395,19 @@ To fix the bug the following code was added:
 
 * Drop-down menu for mobile platform and smaller sized screens; 
 
-![Fix Source Code](drop-down-menu_web1.PNG)
+![Fix Source Code](drop-down-menu_web2.PNG)
 
 * Horizontal navigation bar items; 
 
-![Fix Source Code](horizontal-nav-bar.PNG)
+![Fix Source Code](horizontal-nav-bar1.PNG)
 
 * Drop-down menu for web platform; 
 
 ![Fix Source Code](drop-down-menu_web.PNG)
 
 #### **Results**
-This process fixed all the editable containers with the same issues and now it is possible to click anywhere in the container and write inside it.
+
+Following the activity diagram of the successfull case scenario for this issue, here is the result when we switch pages:
 
 1. Accessing the "courses" page and delete course:
 
