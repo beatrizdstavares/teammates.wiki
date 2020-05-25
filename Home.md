@@ -433,10 +433,14 @@ The pull request was reviewed by two core developers of TEAMMATES and was succes
 
 ## **Project Maintainability Status** <a name="status"></a>
 
-#### **Cost/effort to add/fix features/faults**
+#### **Effort to fix the faults**
 1. [Issue 1](#issue1)
 
+Effort : 1 Developer/3 days
 
+The most difficult part to solve this issue was get to know the projects and find the classes where the issue was. It took one day to do the setup process and then run the application to reproduce the fault. The proccess to reproduce the issue is also long and not so straightforward, so it was divided by the first and second day. In the second and third day the porblem was find how to solve it, there was a need to search on the internet for more documentation about the plugin that was being used. The last step was search on the html page for the right component to make the correct the fault.
+
+The effort and the impact of the change was medium because it did not directly affect any main use case, however, it was a high priority fix.  
 
 2. [Issue 2](#issue2)
 
@@ -444,15 +448,13 @@ The pull request was reviewed by two core developers of TEAMMATES and was succes
 #### **Quality level of knowledge artifacts - Likert-scale (1 to 5)**
 
  **Documentation** - 4
-
+There was a lot of documentation about how to set up the project and to run the application.
  detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
 
- **Source-code** -
+ **Source-code** - 3
 
- detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact. 
+ detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
 
  **Community support** -5
 
  detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
-
- MORE KNOWLEDGE ARTIFACTS HERE IF YOU FIND ANY
