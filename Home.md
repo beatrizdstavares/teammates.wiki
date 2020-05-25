@@ -9,6 +9,7 @@
 4. [Chosen Issues](#chosenIssues)
   1. [Issue 1](#issue1)
   2. [Issue 2](#issue2)
+5. [Project Maintainability Status](#status)
 
 #### **What is [TEAMMATES](http://teammatesv4.appspot.com/)?** <a name="introduction"></a>
 TEAMMATES is a free online tool for managing peer evaluations and other feedback paths of your students. It is provided as a cloud-based service for educators/students and is currently used by hundreds of universities across the world.
@@ -277,28 +278,28 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 
 #### **Issue description & Requirements**
 
-This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience. 
+This issue is labeled with the following tags: a-UIX and c-Bug, where it implies that that is a defect on the user interface that will directly affect the user experience.
 
 We are facing a consistent problem every time the user enters a page and, when clicks somewhere that triggers a modal window to appear, that window will persist if the user change from the current page to another, clicking on any link from the navigation bar. If the user clicks outside the element of the modal on the page, it dismisses the window; however, any click on the navigation bar will not trigger the same behavior.  
 
 **Steps to reproduce**
 1. [Run](https://github.com/TEAMMATES/teammates/blob/master/docs/development.md#development-guidelines) the application;
 
-2. Sign in as an administrator; 
+2. Sign in as an administrator;
 
-3. Create an instructor (registering and approving); 
+3. Create an instructor (registering and approving);
 
-4. Log in as an instructor; 
+4. Log in as an instructor;
 
-5. Go to the ‘”course” page (could be any other page that triggers modals); 
+5. Go to the ‘”course” page (could be any other page that triggers modals);
 
-6. Click on the “delete” button on any student of the table (could be any other button that triggers a modal to appear); 
+6. Click on the “delete” button on any student of the table (could be any other button that triggers a modal to appear);
 
-    a. Open the confirmation modal. 
+    a. Open the confirmation modal.
 
-7. Go to any other page (by clicking on any other link from the navigation drawer, including switching from the instructor pages to student pages); 
+7. Go to any other page (by clicking on any other link from the navigation drawer, including switching from the instructor pages to student pages);
 
-    a. Confirmation modal does not disappear. 
+    a. Confirmation modal does not disappear.
 
       | Expected behavior        |    Actual behavior         
       | :-------------: |:-------------:|
@@ -306,102 +307,102 @@ We are facing a consistent problem every time the user enters a page and, when c
 
 #### **Main features underlying the issue**
 
-The pages that allow modals windows to appear are: 
+The pages that allow modals windows to appear are:
 
-* Student list page; 
+* Student list page;
 
-  * When removing a student from a course. 
+  * When removing a student from a course.
 
-* Course page: 
+* Course page:
 
-  * When deleting a course. 
+  * When deleting a course.
 
-* Instructor home page: 
+* Instructor home page:
 
-  * When deleting a course, 
+  * When deleting a course,
 
-  * When saving a course. 
+  * When saving a course.
 
-* Session page: 
+* Session page:
 
-  * When deleting a session; 
+  * When deleting a session;
 
-  * When publishing the responses of a session; 
+  * When publishing the responses of a session;
 
-  * When removing the responses of a session. 
+  * When removing the responses of a session.
 
-* Home page: 
+* Home page:
 
-  * When deleting a session; 
+  * When deleting a session;
 
-  * When publishing the responses of a session; 
+  * When publishing the responses of a session;
 
-  * When removing the responses of a session. 
+  * When removing the responses of a session.
 
-* Switching from instructor view to student view and so on. 
+* Switching from instructor view to student view and so on.
 
 #### **Source code files and how to find them**
 
-The source code files required for this issue are: 
+The source code files required for this issue are:
 
-1. The page component that serves as a baseline for all pages of the application and where the closing modals method (explained in the next section) is going to be implemented. 
+1. The page component that serves as a baseline for all pages of the application and where the closing modals method (explained in the next section) is going to be implemented.
 
   **Path:** Teammates/src/web/app/page.component.ts
 
-2. The page html that provides the basic layout for all pages and where it will be placed the closing modals method (explained in the next section) for click event triggering. 
+2. The page html that provides the basic layout for all pages and where it will be placed the closing modals method (explained in the next section) for click event triggering.
 
-Usages of the “routerLink” directive lines are crucial for the fix of this bug: 
+Usages of the “routerLink” directive lines are crucial for the fix of this bug:
 
 ![Design](path1.PNG)
 
-  **Path:** Teammates/src/web/app/page.component.html 
+  **Path:** Teammates/src/web/app/page.component.html
 
 #### **Design of the fix**
 
 This issue has two underlying scenarios that need to be considered.  
 
-On a web platform, the navigation drawer is composed by a set of links horizontally displayed and, on the right upper corner, there is a drop-down menu that will display a set of links (for instance, logout). If the user is logged in as an instructor, he can switch his/her view by accessing the drop-down menu and clicking the page he wants to access, in this case the student page. One important feature is that triggering the drop-down menu to appear should not dismiss the modal, because the user may not want to actually access anything through it and return to what he/she was doing instead. Only clicking on the links should dismiss any modals active. 
+On a web platform, the navigation drawer is composed by a set of links horizontally displayed and, on the right upper corner, there is a drop-down menu that will display a set of links (for instance, logout). If the user is logged in as an instructor, he can switch his/her view by accessing the drop-down menu and clicking the page he wants to access, in this case the student page. One important feature is that triggering the drop-down menu to appear should not dismiss the modal, because the user may not want to actually access anything through it and return to what he/she was doing instead. Only clicking on the links should dismiss any modals active.
 
 ![Design](web.PNG)
 
-For mobile platforms, these links are displayed only via a drop-down menu, accessed through the commonly called “sandwich” icon, which is also the case if the screen is reduced enough on web platforms. 
+For mobile platforms, these links are displayed only via a drop-down menu, accessed through the commonly called “sandwich” icon, which is also the case if the screen is reduced enough on web platforms.
 
 ![Design](mobile.PNG)
 
-The links of the navigation bar are split into two sections: the ones displayed horizontally that are directly accessible and the ones gathered in the drop-down menu. 
+The links of the navigation bar are split into two sections: the ones displayed horizontally that are directly accessible and the ones gathered in the drop-down menu.
 
 To fix the issue it is required to understand how and where the modal is being called on the source code, for instance, how is made the linkage between its items and the modals. The following excerpt code is an example of a display of items on a drop-down menu.  
 
 ![Design](exemple_drop-down-menu.PNG)
 
-The “routerLink” directive is used to bind the item with its own url, which will allow internal application routing. As it is implemented, once the link is clicked it will happen two things: 1) the current page will be redirected to the url provided by the “childItem.url” attribute and 2) the method “toggleCollapse”, which is a straightforward method to toggle the “isCollapsed” property, will be executed. 
+The “routerLink” directive is used to bind the item with its own url, which will allow internal application routing. As it is implemented, once the link is clicked it will happen two things: 1) the current page will be redirected to the url provided by the “childItem.url” attribute and 2) the method “toggleCollapse”, which is a straightforward method to toggle the “isCollapsed” property, will be executed.
 
 Therefore, it is needed a way of closing the modal when a click on one of the items occurs. A simple implementation involves attaching one more method to the click event that will execute together with the “toggleCollapse” method already defined. This method will close all active modals and allowing the user to have a clean swipe to another page.
 
-Nevertheless, there is a concern to be taken into account. This new method will need to be strategically executed. It is important to filter only the router bindings and not all click events or else one click to appear the drop-drown menu and the user will have the current page modal swiped out. 
+Nevertheless, there is a concern to be taken into account. This new method will need to be strategically executed. It is important to filter only the router bindings and not all click events or else one click to appear the drop-drown menu and the user will have the current page modal swiped out.
 
-The following activity diagram represents the flow of a sucessful scenario for this bug fix: 
- 
+The following activity diagram represents the flow of a sucessful scenario for this bug fix:
+
 ![Design](activity_diagram.PNG)
 
 #### **Fix source code**
-To fix the bug the following code was added: 
+To fix the bug the following code was added:
 
 1. Implementation of the close modal method (in page.component.ts) that will check if there are any active modals on the current page and dismiss them:
 
 ![Fix Source Code](closeModal.PNG)
 
-2. Method added (in page.component.html) on the click event of each router link directive usages: 
+2. Method added (in page.component.html) on the click event of each router link directive usages:
 
-* Drop-down menu for mobile platform and smaller sized screens; 
+* Drop-down menu for mobile platform and smaller sized screens;
 
 ![Fix Source Code](drop-down-menu_web2.PNG)
 
-* Horizontal navigation bar items; 
+* Horizontal navigation bar items;
 
 ![Fix Source Code](horizontal-nav-bar1.PNG)
 
-* Drop-down menu for web platform; 
+* Drop-down menu for web platform;
 
 ![Fix Source Code](drop-down-menu_web.PNG)
 
@@ -422,10 +423,36 @@ Finally, the fix was submitted as a [pull request](https://github.com/TEAMMATES/
 
 ![pull request](pull_request.PNG)
 
-Although the pull request successfully passed on all checks for static analysis, it needs to still be reviewed by the reviewers of this project, that will then approve or not accordingly with the quality standards and measurements. 
+Although the pull request successfully passed on all checks for static analysis, it needs to still be reviewed by the reviewers of this project, that will then approve or not accordingly with the quality standards and measurements.
 
 ![pull request](check1.PNG)
 
 The pull request was reviewed by two core developers of TEAMMATES and was successfully merged into the master branch.
 
 ![pull request](check_2.PNG)
+
+## **Project Maintainability Status** <a name="status"></a>
+
+#### **Cost/effort to add/fix features/faults**
+1. [Issue 1](#issue1)
+
+
+
+2. [Issue 2](#issue2)
+
+
+#### **Quality level of knowledge artifacts - Likert-scale (1 to 5)**
+
+ **Documentation** - 4
+
+ detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
+
+ **Source-code** -
+
+ detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact. 
+
+ **Community support** -5
+
+ detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
+
+ MORE KNOWLEDGE ARTIFACTS HERE IF YOU FIND ANY
