@@ -434,23 +434,26 @@ The pull request was reviewed by two core developers of TEAMMATES and was succes
 ## **Project Maintainability Status** <a name="status"></a>
 
 #### **Effort to fix the faults**
+This project is well supported by documentation; however TEAMMATES can already be consider a legacy system, with many contributors and has a complex code base. At first glance, even thought the organization of the code is well defined and understandable, one major inconvenience about it is the navigation. Trying to learn the functionality and skeleton of the system is harder when there are multiple nested folders with multiple files.
+
+Luckily, this issues tackled code files that were general to the application and not specific to one page. The functionality was propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
+
 1. [Issue 1](#issue1)
 
 Effort : 1 Developer/3 days
 
 The most difficult part to solve this issue was get to know the projects and find the classes where the issue was. It took one day to do the setup process and then run the application to reproduce the fault. The proccess to reproduce the issue is also long and not so straightforward, so it was divided by the first and second day. In the second and third day the problem was find how to solve it, there was a need to search on the internet for more documentation about the plugin that was being used. The last step was search on the html page for the right component to make the correct the fault.
 
-The effort and the impact of the change was medium because it did not directly affect any main use case, however, it was a high priority fix.  
+The effort and the impact of the change was medium because it did not directly affect any main use case, however, it was a high priority fix regarding the UI-X. The users can not write any comments if they click on almost all of the container field, the bug only allows users to edit the field if they click on the firt line on the top. This was realy an inconvenience to the users that don't have any indications to click on the top of the field to write the comments. This problem makes it impossible to submit the feedback if the fields are empty.
+
+
 
 2. [Issue 2](#issue2)
 
 Effort : 1 Developer/3 days
 
-To fix the second issue it took about 3 days. This project is well supported by documentation; however TEAMMATES can already be consider a legacy system, with many contributors and has a complex code base. At first glance, even thought the organization of the code is well defined and understandable, one major inconvenience about it is the navigation. Trying to learn the functionality and skeleton of the system is harder when there are multiple nested folders with multiple files.
 
-Luckily, this issue tackled few code files that were general to the application and not specific to one page. The functionality was propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
-
-To keep everything updated and understandable, the core team of TEAMMATES defined a restricted process of fixing an issue, going from simply assigning an issue to a contributor to merging the fix to the master branch. Despite having everything well documented, contributors still need to formally follow all rules for submitting a fix or else the pull request might not even get reviewed. 
+To keep everything updated and understandable, the core team of TEAMMATES defined a restricted process of fixing an issue, going from simply assigning an issue to a contributor to merging the fix to the master branch. Despite having everything well documented, contributors still need to formally follow all rules for submitting a fix or else the pull request might not even get reviewed.
 
 Reproducing the issue and the fix itself didn't take too long (it was also easy to understand the problem), but learning what needed to be corrected, running the project (it wasn't quite easy as it might seem) and following the formal steps to submit the pull request were more considerable.
 
@@ -458,7 +461,9 @@ Although this issue didn't affect directly any main feature of the system, it wa
 
 #### **Quality level of knowledge artifacts - Likert-scale (1 to 5)**
 
+
  **Documentation** - 4
+
 There was a lot of documentation about how to set up the project and to run the application.
  detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
 
