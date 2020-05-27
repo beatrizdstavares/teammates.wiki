@@ -436,7 +436,7 @@ The pull request was reviewed by two core developers of TEAMMATES and was succes
 #### **Effort to fix the faults**
 This project is well supported by documentation; however TEAMMATES can already be consider a legacy system, with many contributors and has a complex code base. At first glance, even thought the organization of the code is well defined and understandable, one major inconvenience about it is the navigation. Trying to learn the functionality and skeleton of the system is harder when there are multiple nested folders with multiple files.
 
-Luckily, this issues tackled code files that were general to the application and not specific to one page. Both functionalitues were propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
+Luckily, this issues tackled code files that were general to the application and not specific to one page. Both functionalities were propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
 
 1. [Issue 1](#issue1)
 
@@ -444,8 +444,7 @@ Effort : 1 Developer/3 days
 
 The most difficult part to solve this issue was get to know the projects and find the classes where the issue was. It took one day to do the setup process and then run the application to reproduce the fault. The proccess to reproduce the issue is also long and not so straightforward, so it was divided by the first and second day. In the second and third day the problem was find how to solve it, there was a need to search on the internet for more documentation about the plugin that was being used. The last step was search on the html page for the right component to make the correct the fault.
 
-The effort and the impact of the change was medium because it did not directly affect any main use case, however, it was a high priority fix regarding the UI-X. The users can not write any comments if they click on almost all of the container field, the bug only allows users to edit the field if they click on the firt line on the top. This was realy an inconvenience to the users that don't have any indications to click on the top of the field to write the comments. This problem makes it impossible to submit the feedback if the fields are empty.
-
+The effort and the impact of the change was medium because it did not directly affect any main use case, however, it was a high priority fix regarding the UI-X. The users can not write any comments if they click on almost all of the container field, the bug only allows users to edit the field if they click on the first line on the top. This was really an inconvenience to the users that don't have any indications to click on the top of the field to write the comments. This problem makes it impossible to submit the feedback if the fields are empty.
 
 
 2. [Issue 2](#issue2)
@@ -480,9 +479,22 @@ However, the organization of the documentation was not the best because it was s
 An user manual with the different features by roles and a use case diagram would be interesting to add to this repository, since there is a video on their website showing some features but there is no documentation about this in the docs folder.
 
 
- **Source-code** - 3
+ **Source-code** - 4
 
- detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
+Overall, the source code is organized. We have the following folders: client side, e2e (end-to-end testing), the main (with main java code files), test and web side. We analysed the application on web platform with more caution since it contained the code-related to our issues, so we could learn more about it. 
+
+This artifact received a 4 out of 5 because of its organization and code quality, which was also expected because, as mentioned before, this is a project with good quality documentation and part of it describes the good practices and how to reproduce good quality code:
+
+* Maintainable and simple;
+* The style must be equivalent for any code file (indentation);
+* Comments are welcomed when the code is not self-explanatory (must be well written as well with appropriate tags);
+* The terminology should be understandable by all;
+* Every change or task should be registered on the issue tracker;
+* Every change on the project is reviewed.
+
+However the navigability of the code files is a little inconvenient since this project has a large code base it gets really confusing to find the certain code files we need to modify. For instance, if we had a more issue-specific code files we needed to tackle or simply we needed to understand where the malfunction comes from, it would get really difficult and time consuming from trying to get from maybe a hundred to 1 file. Thus, each single page has its own code, having the presence of inheritance between classes.
+
+Adding a guide of how the source code is organized would be a significant improvement and useful not also for newcomers who don't know anything about the code but also to core developers and contributors to guide when they need to switch from different contextual areas.
 
  **Community support** -4
 
