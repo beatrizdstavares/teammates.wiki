@@ -496,8 +496,8 @@ However the navigability of the code files is a little inconvenient since this p
 
 Adding a guide of how the source code is organized would be a significant improvement and useful not also for newcomers who don't know anything about the code but also to core developers and contributors to guide when they need to switch from different contextual areas.
 
- **Community support** -4
+ **Community support** - 4
 
-Take too long to review pull requests.
+The community support is quite good. The project has some good practices regarding how to get started with the project, how to submit pull requests and how they are handled. The issue tracker is also handy since this is an open-source project with many contributors and when there is the need of submitting tasks, developers can use the issue tracker and document them with the correct format. When an issue is submitted, anyone can comment on it, asking for more details or discussing on the possible changes. After submitting a pull request with the changes, the core developers will manage the revision.
 
- detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
+From our experience with this project, the community is active. There is plenty of interaction and comments on the issues. When we submitted the pull requests, the core developers started the revision, thus it took a little while and even though the second issue was started a few days later than the first, it was faster to be reviewed and got merged into the master branch while the first issue is still under revision and didn't get any feedback in the first days after submitting. The feedback system exists but the time it takes is not consistent. Another problem is that not any code is merged into the master branch and only core developers of the project can review the pull request which is understandable because there are quality standards to follow; however, if the review system would be more methodical, maybe by splitting the developers into groups and assign them to a certain number of issues and manage from there or even integrating a review tool to increase the efficiency, maybe the feedback would be faster.
