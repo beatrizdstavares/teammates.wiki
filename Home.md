@@ -436,7 +436,7 @@ The pull request was reviewed by two core developers of TEAMMATES and was succes
 #### **Effort to fix the faults**
 This project is well supported by documentation; however TEAMMATES can already be consider a legacy system, with many contributors and has a complex code base. At first glance, even thought the organization of the code is well defined and understandable, one major inconvenience about it is the navigation. Trying to learn the functionality and skeleton of the system is harder when there are multiple nested folders with multiple files.
 
-Luckily, this issues tackled code files that were general to the application and not specific to one page. The functionality was propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
+Luckily, this issues tackled code files that were general to the application and not specific to one page. Both functionalitues were propagated through all the pages, demonstrating a higher level of abstraction. As mentioned, by modifying few code files, the fix was propagated to the rest of the application rather than correcting the issue page by page which would be very exhausting and time consuming.
 
 1. [Issue 1](#issue1)
 
@@ -464,13 +464,28 @@ Although this issue didn't affect directly any main feature of the system, it wa
 
  **Documentation** - 4
 
-There was a lot of documentation about how to set up the project and to run the application.
- detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
+The documentation had a full range of themes, regarding developers the main documents are about :
+* The project vision, challenges, and principles from a developer's perspective.
+* The glossary of terms used in the project.
+* Software Design - Architecture, APIs, etc.
+* How to set up the developer environment.
+* Development guideline - how to work with your own copy of TEAMMATES.
+* The workflow/process to follow when contributing to TEAMMATES.
+* Developer Troubleshooting Guide
+* How the issue tracker is used - issue lifecycle, issue labels, etc.
+* Contributor Orientation Guide -  This document describes what you need to know/do to become a contributor.
+
+However, the organization of the documentation was not the best because it was stored in different places like the wiki and the docs folder on the source code. Because of this, we assigned 4 to the documentation artifact, is not a 5 yet but it covers the main topics.
+
+An user manual with the different features by roles and a use case diagram would be interesting to add to this repository, since there is a video on their website showing some features but there is no documentation about this in the docs folder.
+
 
  **Source-code** - 3
 
  detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
 
- **Community support** -5
+ **Community support** -4
+
+Take too long to review pull requests.
 
  detailing and explaining why you gave it that rating, and suggesting concrete improvements on each artifact.
