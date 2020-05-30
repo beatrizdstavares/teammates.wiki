@@ -477,7 +477,8 @@ The documentation had a full range of themes, regarding developers the main docu
 However, the organization of the documentation was not the best because it was stored in different places like the wiki and the docs folder on the source code. Because of this, we assigned 4 to the documentation artifact, is not a 5 yet but it covers the main topics.
 
 An user manual with the different features by roles and a use case diagram would be interesting to add to this repository, since there is a video on their website showing some features but there is no documentation about this in the docs folder.
-Relatively to the project set-up guidelines, there should be some support for possible errors that may occur, instead of having to loose time and spending effort by searching the problems' solutions on the web.   
+
+Relatively to the project set-up guidelines, there should be some support for possible errors that may occur, instead of having to loose time and spending effort by searching the problems' solutions on the web. Instead of including only the successful scenario, instructions between the guidelines to fix common problems, for instance, with Node.js (and the other technologies involved), should be added to the documentation.    
 
  **Source-code** - 4
 
